@@ -1,5 +1,4 @@
 package com.example.zombieknight.game
-
 import com.example.zombieknight.game.Type.*
 
 class World(val input: Input) {
