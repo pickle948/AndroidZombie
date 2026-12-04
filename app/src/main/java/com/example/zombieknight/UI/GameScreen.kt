@@ -1,4 +1,4 @@
-package com.example.zombieknight.UI
+package com.example.zombieknight.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -13,13 +13,15 @@ private val GREEN = Color(25, 200, 25);
 
 class GameFonts(val pixel: FontFamily, val title: FontFamily)
 
+
 @Composable
 fun GameScreen(
     world: World,
     input: Input,
     textures: TextureStore,
-    font: GameFonts) {
+    font: GameFonts
+) {
 
-    var hud by remember{mutableStateOf(world.game.hud()) }
+    var hud by remember { mutableStateOf(world.game.hud()) }
 
 }

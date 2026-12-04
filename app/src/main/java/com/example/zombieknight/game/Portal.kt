@@ -1,8 +1,9 @@
 package com.example.zombieknight.game
 
 class Portal(
-    pos: Vec2, color: String
-): Entity(Vec2(72f, 72f)) {
+    pos: Vec2,
+    color: String
+) : Entity(Vec2(72f, 72f)) {
 
     private val frames = loadTiles("portals/$color", 22)
 

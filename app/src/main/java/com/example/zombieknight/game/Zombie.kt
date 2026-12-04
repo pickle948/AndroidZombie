@@ -9,8 +9,7 @@ class Zombie(
 
     private val kind = listOf("boy", "girl").random()
     private val walkFrames = loadFrames("zombie/$kind/walk", "Walk", 10)
-
-    private val dieFrames = loadFrames("zombie/$kind/dead", "dead", 10)
+    private val dieFrames = loadFrames("zombie/$kind/dead", "Dead", 10)
     private val riseFrames = dieFrames.reversed()
     private val hitSound = addSound("zombie_hit")
     val kickSound = addSound("zombie_kick")
@@ -40,7 +39,7 @@ class Zombie(
         checkAnimations()
         if(isDead){
             frameCount +=1
-            if (frameCount % 60 ==0){
+            if (frameCount % 60 == 0){
                 roundTime += 1
                 if (roundTime == RISE_TIME){
                     animateRise = true
@@ -60,9 +59,9 @@ class Zombie(
         setBottomLeft(pos)
     }
 
-   fun checkCollisions() {
-        for (t in platforms){
-            if (rect.intersects(t.rect)){
+    fun checkCollisions() {
+        for (t in platforms) {
+            if (rect.intersects(t.rect)) {
                 pos.y = t.rect.pos.y + 1
                 velocity.y = 0f
                 setBottomLeft(pos)
@@ -70,15 +69,15 @@ class Zombie(
             }
         }
 
-       for (p in portals) {
-           if (rect.intersects(p.rect)) {
-               portalSound.play()
-               pos.x = if (pos.x > WINDOW_WIDTH / 2) 86f else WINDOW_WIDTH - 150
-               pos.x = if (pos.y > WINDOW_HEIGHT / 2) 64f else WINDOW_HEIGHT - 132
-               setBottomLeft(pos)
-               break
-           }
-       }
+        for (p in portals) {
+            if (rect.intersects(p.rect)) {
+                portalSound.play()
+                pos.x = if (pos.x > WINDOW_WIDTH / 2) 86f else WINDOW_WIDTH - 150
+                pos.y = if (pos.y > WINDOW_HEIGHT / 2) 64f else WINDOW_HEIGHT - 132
+                setBottomLeft(pos)
+                break
+            }
+        }
     }
 
     private fun checkAnimations() {
@@ -107,10 +106,10 @@ class Zombie(
         currentSprite = 0f
     }
 
-
     companion object {
         val VERTICAL_ACCELERATION = Vec2(0f, 3f)
 
         const val RISE_TIME = 2
     }
+
 }

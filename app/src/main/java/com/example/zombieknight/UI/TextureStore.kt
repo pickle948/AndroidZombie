@@ -1,4 +1,4 @@
-package com.example.zombieknight.UI
+package com.example.zombieknight.ui
 
 import androidx.compose.ui.graphics.ImageBitmap
 import com.example.zombieknight.game.Texture

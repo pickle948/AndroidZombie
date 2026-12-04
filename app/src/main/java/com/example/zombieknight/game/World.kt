@@ -1,10 +1,12 @@
 package com.example.zombieknight.game
+
 import com.example.zombieknight.game.Type.*
+
 
 class World(val input: Input) {
 
     val tileMap = Array(ROWS) {
-        Array(COLS){ EMPTY }
+        Array(COLS) { EMPTY }
     }
 
     val tiles = mutableListOf<Tile>()
@@ -13,34 +15,21 @@ class World(val input: Input) {
     val bullets = mutableListOf<Bullet>()
     val rubies = mutableListOf<Ruby>()
     val zombies = mutableListOf<Zombie>()
-    lateinit var rubyMaker : RubyMaker
-    lateinit var player : Player
-    val game : Game
+    lateinit var rubyMaker: RubyMaker
+    lateinit var player: Player
+    val game: Game
+
     private val background = Assets.image("background.png")
 
-    private val screen = Rect(Vec2(0f, 0f), Vec2(Entity.WINDOW_WIDTH, Entity.WINDOW_HEIGHT))
+    private val screen = Rect(Vec2(0f, 0f),
+        Vec2(Entity.WINDOW_WIDTH, Entity.WINDOW_HEIGHT))
 
     init {
         makeMap()
         buildLevel()
         game = Game(this, player)
-        game.pauseGame("Zombie Knight", "tap or press Enter to begin", null)
-    }
-
-    private fun buildLevel() {
-        for(row in tileMap.indices) {
-            for(col in tileMap[row].indices) {
-                val pos = Vec2(col * Tile.SIZE.x, row * Tile.SIZE.x)
-                when (val type = tileMap[row][col]) {
-                    EMPTY -> {}
-                    DIRT, GROUND, LEFT_PLATFORM, CENTER_PLATFORM, RIGHT_PLATFORM -> addTile(pos, type)
-                    RUBY_MAKER -> rubyMaker = RubyMaker
-                    GREEN_PORTAL -> addPortal(pos, "green")
-                    PURPLE_PORTAL -> addPortal(pos, "purple")
-                    PLAYER -> player = Player(pos + Vec2(-32f, 32f), platforms, portals, input)
-                }
-            }
-        }
+        game.pauseGame("Zombie Knight",
+            "tap or press Enter to Begin", null)
     }
 
     private fun makeMap() {
@@ -56,26 +45,44 @@ class World(val input: Input) {
         fillRow(22, DIRT)
         tileMap[3][19] = RUBY_MAKER
         tileMap[17][20] = PLAYER
-        tileMap[2][6] = GREEN_PORTAL
+        tileMap[2][0] = GREEN_PORTAL
         tileMap[2][38] = PURPLE_PORTAL
-        tileMap[20][38] = GREEN_PORTAL
         tileMap[20][0] = PURPLE_PORTAL
+        tileMap[20][38] = GREEN_PORTAL
+    }
+
+    private fun buildLevel() {
+        for (row in tileMap.indices) {
+            for (col in tileMap[row].indices) {
+                val pos = Vec2(col * Tile.SIZE.x, row * Tile.SIZE.y)
+                when (val type = tileMap[row][col]) {
+                    EMPTY -> {}
+                    DIRT, GROUND, LEFT_PLATFORM, CENTER_PLATFORM, RIGHT_PLATFORM ->
+                        addTile(pos, type)
+
+                    RUBY_MAKER -> rubyMaker = RubyMaker
+                    GREEN_PORTAL -> addPortal(pos, "green")
+                    PURPLE_PORTAL -> addPortal(pos, "purple")
+                    PLAYER -> player = Player(pos + Vec2(-32f, 32f), platforms, portals, input)
+                }
+            }
+        }
     }
 
     private fun putPlatform(row: Int, first: Int, last: Int) {
-        for(col in first..last) tileMap[row][col] = CENTER_PLATFORM
+        for (col in first..last) tileMap[row][col] = CENTER_PLATFORM
         if (first > 0) tileMap[row][first] = LEFT_PLATFORM
         if (last < COLS - 1) tileMap[row][last] = RIGHT_PLATFORM
     }
 
-    private fun fillRow(row: Int, type: Type){
+    private fun fillRow(row: Int, type: Type) {
         for (col in 0..<COLS) tileMap[row][col] = type
     }
 
     private fun addTile(pos: Vec2, type: Type) {
         val tile = Tile(pos, type)
         tiles.add(tile)
-        if(tile.isPlatform) platforms.add(tile)
+        if (tile.isPlatform) platforms.add(tile)
     }
 
     private fun addPortal(pos: Vec2, color: String) {
@@ -140,10 +147,13 @@ class World(val input: Input) {
         zombies.removeAll { !it.alive }
         rubies.removeAll { !it.alive }
         input.endTick()
+
     }
+
 
     companion object {
         const val ROWS = 23
         const val COLS = 40
     }
+
 }

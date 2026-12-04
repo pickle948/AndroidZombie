@@ -9,6 +9,7 @@ enum class Action {
 }
 
 class Input {
+
     private val held = mutableSetOf<Action>()
     private val pressed = mutableSetOf<Action>()
 
@@ -26,5 +27,6 @@ class Input {
     fun releaseAll() = held.clear()
 
     fun endTick() = pressed.clear()
+
 
 }

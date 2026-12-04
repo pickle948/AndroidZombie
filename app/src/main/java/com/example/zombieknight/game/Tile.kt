@@ -1,5 +1,7 @@
 package com.example.zombieknight.game
 
+import com.example.zombieknight.game.Type.*
+
 enum class Type {
     EMPTY,
     DIRT,
@@ -16,9 +18,9 @@ enum class Type {
 }
 
 class Tile(pos: Vec2, val type: Type) :
-    Entity(Vec2(32f,32f)) {
+    Entity(Vec2(32f, 32f)) {
 
-    val isPlatform get() = type != Type.DIRT && type != Type.EMPTY
+    val isPlatform get() = type != DIRT && type != EMPTY
 
     init {
         showTexture("")
