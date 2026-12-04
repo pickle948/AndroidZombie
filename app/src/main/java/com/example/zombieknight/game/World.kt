@@ -41,8 +41,10 @@ class World(val input: Input) {
         putPlatform(15, 0, 15)
         putPlatform(15, 24, 39)
         putPlatform(18, 18, 21)
+
         fillRow(21, GROUND)
         fillRow(22, DIRT)
+
         tileMap[3][19] = RUBY_MAKER
         tileMap[17][20] = PLAYER
         tileMap[2][0] = GREEN_PORTAL
